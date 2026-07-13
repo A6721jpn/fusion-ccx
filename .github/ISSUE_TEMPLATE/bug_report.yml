@@ -1,0 +1,107 @@
+name: 不具合報告
+description: 再現可能な不具合や予期しない動作を報告します
+title: "[不具合]: "
+labels: []
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        報告ありがとうございます。秘密情報や個人情報を含めず、分かる範囲で具体的に記入してください。
+
+  - type: textarea
+    id: environment_versions
+    attributes:
+      label: 環境と version
+      description: OS、Fusion 360、Bridge、SALOME、CalculiX など、関係する環境と各 version を記載してください。
+      placeholder: |
+        OS: Windows 11 23H2
+        Fusion 360: ...
+        Bridge: ...
+        SALOME: ...
+        CalculiX: ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: affected_stage
+    attributes:
+      label: 影響を受ける stage
+      description: 最も近い stage を選択してください。
+      options:
+        - Fusion add-in / STEP export
+        - Bundle 作成・検証
+        - Bridge Runner
+        - SALOME 前処理・mesh
+        - CalculiX input deck 生成
+        - CalculiX solver
+        - Status・通知・artifact 取得
+        - 設計文書
+        - その他・不明
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction_steps
+    attributes:
+      label: 再現手順
+      description: 最小限の入力と操作を、実行順に記載してください。
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: 期待する動作
+      description: 本来どうなるべきだったかを記載してください。
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual_behavior
+    attributes:
+      label: 実際の動作
+      description: 実際に起きたことと、再現頻度を記載してください。
+    validations:
+      required: true
+
+  - type: input
+    id: error_code
+    attributes:
+      label: Error code
+      description: 表示または status JSON に記録された error code を記載してください。存在しない場合は「なし」と記載してください。
+      placeholder: "例: MESH_VALIDATION_FAILED / なし"
+    validations:
+      required: true
+
+  - type: input
+    id: bundle_job_identifier
+    attributes:
+      label: Bundle / job identifier
+      description: 調査に必要な bundle ID または job ID を、秘密情報を除去して記載してください。発行されていない場合は「なし」と記載してください。
+      placeholder: "例: bundle-... / job-... / なし"
+    validations:
+      required: true
+
+  - type: textarea
+    id: sanitized_logs
+    attributes:
+      label: Sanitized log の path または抜粋
+      description: 関連する log の path または最小限の抜粋を記載してください。credential、token、ユーザー名、個人情報などは除去してください。log がない場合は「なし」と記載してください。
+      placeholder: |
+        path: <秘密情報を除去した path>
+        excerpt: <秘密情報を除去した最小限の抜粋>
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: sanitization_confirmation
+    attributes:
+      label: 秘密情報の確認
+      options:
+        - label: この Issue の本文、log、path、identifier、添付物から秘密情報と個人情報を除去しました。
+          required: true
