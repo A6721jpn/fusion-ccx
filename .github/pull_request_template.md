@@ -9,7 +9,7 @@
 
 ## 変更範囲・互換性への影響
 
-<!-- 変更する範囲と、変更しない範囲を記載してください。対応 version、C3D27 / HEXA27、error code、state、artifact、既存データや操作手順への影響も確認してください。 -->
+<!-- 変更する範囲と、変更しない範囲を記載してください。CalculiX solver element は C3D20R / C3D10、HEXA27 は SALOME-only の mesh_preview 専用、C3D27 は CalculiX solver で未対応であることを前提に、対応 version、error code、state、artifact、既存データや操作手順への影響も確認してください。 -->
 
 ## 検証
 

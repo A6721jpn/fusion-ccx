@@ -74,7 +74,7 @@ body:
     attributes:
       label: Error code
       description: 表示または status JSON に記録された error code を記載してください。存在しない場合は「なし」と記載してください。
-      placeholder: "例: MESH_VALIDATION_FAILED / なし"
+      placeholder: "例: E_MESH_QUALITY / なし"
     validations:
       required: true
 
