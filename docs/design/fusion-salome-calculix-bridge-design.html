@@ -1,0 +1,1407 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Fusion-SALOME-CalculiX ワンクリックCAEブリッジ 設計仕様</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:736px;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+</head>
+<body>
+<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="Fusion-SALOME-CalculiX ワンクリックCAEブリッジ 設計仕様" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ja&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;Fusion-SALOME-CalculiX ワンクリックCAEブリッジ 設計仕様&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(--background) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: light-dark(rgb(255 255 255), rgb(24 24 24));
+  --foreground: light-dark(rgb(26 28 31), rgb(255 255 255));
+  --card: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --card-foreground: var(--foreground);
+  --popover: light-dark(rgb(255 255 255), rgb(45 45 45));
+  --popover-foreground: var(--foreground);
+  --primary: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --primary-foreground: light-dark(rgb(255 255 255), rgb(13 13 13));
+  --secondary: light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: light-dark(
+    rgb(26 28 31 / 49.4%),
+    rgb(255 255 255 / 49.8%)
+  );
+  --accent: light-dark(rgb(229 242 255), rgb(13 39 63));
+  --accent-foreground: var(--primary);
+  --destructive: light-dark(rgb(226 85 7), rgb(255 133 73));
+  --border: light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%));
+  --input: light-dark(
+    rgb(26 28 31 / 11.8%),
+    color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+  );
+  --ring: light-dark(rgb(51 156 255), rgb(131 195 255 / 76%));
+  --font-size-base: 14px;
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans: -apple-system, system-ui, &quot;Segoe UI&quot;, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 430;
+  --font-weight-medium: 500;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --radius: 12.5px;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+  --color-background-primary: var(--background);
+  --color-text-primary: var(--foreground);
+  --color-border-secondary: var(--border);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  margin: 0;
+  padding: 5px;
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: pointer;
+  font-weight: var(--viz-font-weight-medium);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: superellipse(1.5);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+#widget &gt; :not(.card) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+.btn {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: padding-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  padding: 0;
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  min-height: 26px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: 28px;
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: superellipse(1.5);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  border-color: var(--input);
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+    [aria-pressed=&quot;true&quot;],
+    [aria-selected=&quot;true&quot;],
+    .is-selected
+  ) {
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;style&gt;
+  #fscb-spec-20260713 {
+    --fscb-blue: var(--viz-series-1);
+    --fscb-orange: var(--viz-series-2);
+    --fscb-green: var(--viz-series-3);
+    --fscb-purple: var(--viz-series-5);
+    --fscb-teal: var(--viz-series-6);
+    display: grid;
+    gap: 18px;
+    color: var(--foreground);
+    line-height: 1.7;
+  }
+  #fscb-spec-20260713 * { min-width: 0; }
+  #fscb-spec-20260713 .hero {
+    padding: 26px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-2xl);
+    background:
+      radial-gradient(circle at 92% 10%, color-mix(in srgb, var(--fscb-blue) 18%, transparent), transparent 38%),
+      linear-gradient(140deg, color-mix(in srgb, var(--accent) 76%, transparent), var(--card));
+  }
+  #fscb-spec-20260713 h1 { margin: 8px 0 10px; font-size: clamp(1.75rem, 5vw, 2.7rem); letter-spacing: -0.035em; }
+  #fscb-spec-20260713 h2 { margin-bottom: 10px; font-size: 1.45rem; letter-spacing: -0.02em; }
+  #fscb-spec-20260713 h3 { margin-bottom: 6px; font-size: 1.06rem; }
+  #fscb-spec-20260713 p + p { margin-top: 8px; }
+  #fscb-spec-20260713 .eyebrow { color: var(--primary); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; }
+  #fscb-spec-20260713 .lead { max-width: 58ch; font-size: 1.05rem; }
+  #fscb-spec-20260713 .meta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+  #fscb-spec-20260713 .pill { padding: 4px 9px; border: 1px solid var(--border); border-radius: var(--radius-full); background: var(--background); font-size: .78rem; }
+  #fscb-spec-20260713 .section { padding: 18px; border: 1px solid var(--border); border-radius: var(--radius-2xl); background: color-mix(in srgb, var(--card) 72%, transparent); }
+  #fscb-spec-20260713 .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  #fscb-spec-20260713 .summary-item { padding: 12px; border-left: 3px solid var(--fscb-blue); background: var(--card); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+  #fscb-spec-20260713 .summary-item:nth-child(2) { border-color: var(--fscb-teal); }
+  #fscb-spec-20260713 .summary-item:nth-child(3) { border-color: var(--fscb-purple); }
+  #fscb-spec-20260713 .summary-item strong { display: block; margin-bottom: 3px; }
+  #fscb-spec-20260713 .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; align-items: stretch; margin-top: 16px; }
+  #fscb-spec-20260713 .flow-step { position: relative; display: grid; place-items: center; min-height: 104px; padding: 10px; text-align: center; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); }
+  #fscb-spec-20260713 .flow-step:not(:last-child)::after { content: &quot;→&quot;; position: absolute; right: -15px; top: 38%; color: var(--muted-foreground); font-size: 1.25rem; }
+  #fscb-spec-20260713 .flow-icon { display: grid; place-items: center; width: 34px; height: 34px; margin: 0 auto 5px; border-radius: 10px; color: var(--primary-foreground); background: var(--fscb-blue); font-weight: 750; }
+  #fscb-spec-20260713 .flow-step:nth-child(2) .flow-icon { background: var(--fscb-orange); }
+  #fscb-spec-20260713 .flow-step:nth-child(3) .flow-icon { background: var(--fscb-purple); }
+  #fscb-spec-20260713 .flow-step:nth-child(4) .flow-icon { background: var(--fscb-teal); }
+  #fscb-spec-20260713 .flow-step:nth-child(5) .flow-icon { background: var(--fscb-green); }
+  #fscb-spec-20260713 .flow-step small { color: color-mix(in srgb, var(--foreground) 72%, var(--background)); line-height: 1.4; font-size: .8rem; }
+  #fscb-spec-20260713 .callout { padding: 14px 15px; border-left: 4px solid var(--destructive); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; background: color-mix(in srgb, var(--destructive) 10%, transparent); }
+  #fscb-spec-20260713 .callout.info { border-color: var(--fscb-blue); background: color-mix(in srgb, var(--fscb-blue) 9%, transparent); }
+  #fscb-spec-20260713 .callout.good { border-color: var(--fscb-green); background: color-mix(in srgb, var(--fscb-green) 9%, transparent); }
+  #fscb-spec-20260713 .lanes { display: grid; gap: 8px; margin-top: 13px; }
+  #fscb-spec-20260713 .lane { display: grid; grid-template-columns: 115px 1fr; gap: 12px; align-items: start; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  #fscb-spec-20260713 .lane:last-child { border-bottom: 0; }
+  #fscb-spec-20260713 .lane strong { color: var(--primary); }
+  #fscb-spec-20260713 .bundle { display: grid; grid-template-columns: .9fr 1.1fr; gap: 16px; margin-top: 12px; }
+  #fscb-spec-20260713 .file-stack { display: grid; gap: 6px; align-content: start; }
+  #fscb-spec-20260713 .file { padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--background); font-family: var(--font-mono); font-size: .8rem; }
+  #fscb-spec-20260713 .file.ready { border-color: color-mix(in srgb, var(--fscb-green) 55%, var(--border)); color: var(--fscb-green); font-weight: 700; }
+  #fscb-spec-20260713 ul, #fscb-spec-20260713 ol { margin: 8px 0 0; padding-left: 1.25rem; }
+  #fscb-spec-20260713 li + li { margin-top: 4px; }
+  #fscb-spec-20260713 .gate-line { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+  #fscb-spec-20260713 .gate { padding: 11px; border-top: 4px solid var(--fscb-blue); background: var(--card); border-radius: 0 0 var(--radius-md) var(--radius-md); }
+  #fscb-spec-20260713 .gate:nth-child(2) { border-color: var(--fscb-orange); }
+  #fscb-spec-20260713 .gate:nth-child(3) { border-color: var(--fscb-purple); }
+  #fscb-spec-20260713 .gate:nth-child(4) { border-color: var(--fscb-green); }
+  #fscb-spec-20260713 .gate small { display: block; color: var(--muted-foreground); line-height: 1.45; }
+  #fscb-spec-20260713 table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: .9rem; }
+  #fscb-spec-20260713 th, #fscb-spec-20260713 td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  #fscb-spec-20260713 th { color: color-mix(in srgb, var(--foreground) 72%, var(--background)); }
+  #fscb-spec-20260713 .ok { color: var(--fscb-green); font-weight: 700; }
+  #fscb-spec-20260713 .no { color: var(--destructive); font-weight: 700; }
+  #fscb-spec-20260713 .states { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; align-items: center; }
+  #fscb-spec-20260713 .state { padding: 5px 8px; border-radius: var(--radius-full); background: var(--muted); font-family: var(--font-mono); font-size: .8rem; }
+  #fscb-spec-20260713 .state.final { color: var(--primary-foreground); background: var(--fscb-green); }
+  #fscb-spec-20260713 .state.fail { color: var(--primary-foreground); background: var(--destructive); }
+  #fscb-spec-20260713 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  #fscb-spec-20260713 .subpanel { padding: 13px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); }
+  #fscb-spec-20260713 pre { margin: 9px 0 0; padding: 12px; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); font: .76rem/1.55 var(--font-mono); }
+  #fscb-spec-20260713 details { border-top: 1px solid var(--border); }
+  #fscb-spec-20260713 details:first-of-type { border-top: 0; }
+  #fscb-spec-20260713 summary { cursor: pointer; padding: 11px 2px; font-weight: 650; }
+  #fscb-spec-20260713 details &gt; div { padding: 0 2px 14px; }
+  #fscb-spec-20260713 .req-table td:first-child { width: 92px; white-space: nowrap; color: var(--primary); font-family: var(--font-mono); font-weight: 700; }
+  #fscb-spec-20260713 .roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; counter-reset: phase; }
+  #fscb-spec-20260713 .phase { counter-increment: phase; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); }
+  #fscb-spec-20260713 .phase::before { content: counter(phase); display: grid; place-items: center; width: 24px; height: 24px; margin-bottom: 7px; border-radius: 50%; color: var(--primary-foreground); background: var(--primary); font-weight: 700; }
+  #fscb-spec-20260713 .footer { padding: 14px 2px 22px; color: var(--muted-foreground); font-size: .8rem; }
+  #fscb-spec-20260713 .quick-nav { display: flex; flex-wrap: wrap; gap: 7px; padding: 2px; }
+  #fscb-spec-20260713 .quick-nav a { padding: 6px 9px; border: 1px solid var(--border); border-radius: var(--radius-full); background: var(--card); font-size: .82rem; }
+  #fscb-spec-20260713 .branch-lines { display: grid; gap: 6px; margin-top: 10px; }
+  #fscb-spec-20260713 .branch { padding: 8px 10px; border-left: 3px solid var(--fscb-green); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: var(--card); font-size: .86rem; }
+  #fscb-spec-20260713 .branch:nth-child(2) { border-color: var(--fscb-purple); }
+  #fscb-spec-20260713 .branch:nth-child(3) { border-color: var(--destructive); }
+  #fscb-spec-20260713 .scroll-hint { display: none; color: color-mix(in srgb, var(--foreground) 72%, var(--background)); font-size: .8rem; }
+  @media (max-width: 700px) {
+    #fscb-spec-20260713 .summary-grid, #fscb-spec-20260713 .two-col, #fscb-spec-20260713 .bundle { grid-template-columns: 1fr; }
+    #fscb-spec-20260713 .flow { grid-template-columns: 1fr; gap: 8px; }
+    #fscb-spec-20260713 .flow-step { min-height: 78px; grid-template-columns: 44px 1fr; text-align: left; place-items: center start; }
+    #fscb-spec-20260713 .flow-icon { margin: 0; }
+    #fscb-spec-20260713 .flow-step:not(:last-child)::after { content: &quot;↓&quot;; right: 50%; top: auto; bottom: -14px; }
+    #fscb-spec-20260713 .gate-line, #fscb-spec-20260713 .roadmap { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    #fscb-spec-20260713 .hero, #fscb-spec-20260713 .section { padding: 15px; }
+    #fscb-spec-20260713 .lane { grid-template-columns: 1fr; gap: 2px; }
+    #fscb-spec-20260713 .gate-line, #fscb-spec-20260713 .roadmap { grid-template-columns: 1fr; }
+    #fscb-spec-20260713 table { display: block; overflow-x: auto; }
+    #fscb-spec-20260713 .scroll-hint { display: block; }
+  }
+&lt;/style&gt;
+
+&lt;main id=&quot;fscb-spec-20260713&quot; lang=&quot;ja&quot;&gt;
+  &lt;header class=&quot;hero&quot;&gt;
+    &lt;div class=&quot;eyebrow&quot;&gt;Design specification · v0.1.0&lt;/div&gt;
+    &lt;h1&gt;FusionからCalculiXへ&lt;br&gt;安全なワンクリック再解析&lt;/h1&gt;
+    &lt;p class=&quot;lead&quot;&gt;Fusionで意味を付けた面を、CAD更新後もSALOMEで再同定し、HEXABLOCKで再メッシュしてCalculiXへ渡す。人の再選択作業を減らしながら、曖昧な対応は必ず止めるWindows専用ブリッジです。&lt;/p&gt;
+    &lt;div class=&quot;meta&quot; aria-label=&quot;対象環境&quot;&gt;
+      &lt;span class=&quot;pill&quot;&gt;Windows 11 x64&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;SALOME 9.16.x&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;CalculiX 2.23&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;同一PC&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;実行核B → 宣言層C&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;nav class=&quot;quick-nav&quot; aria-label=&quot;この文書の主要セクション&quot;&gt;
+    &lt;a href=&quot;#decision-title&quot;&gt;概要&lt;/a&gt;&lt;a href=&quot;#tag-title&quot;&gt;CADタグ&lt;/a&gt;&lt;a href=&quot;#bundle-title&quot;&gt;Bundle&lt;/a&gt;&lt;a href=&quot;#mesh-title&quot;&gt;Mesh&lt;/a&gt;&lt;a href=&quot;#analysis-title&quot;&gt;解析&lt;/a&gt;&lt;a href=&quot;#runtime-title&quot;&gt;運用&lt;/a&gt;&lt;a href=&quot;#test-title&quot;&gt;検証&lt;/a&gt;&lt;a href=&quot;#requirements-title&quot;&gt;要件ID&lt;/a&gt;
+  &lt;/nav&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;decision-title&quot;&gt;
+    &lt;h2 id=&quot;decision-title&quot;&gt;最初に押さえる3つの設計判断&lt;/h2&gt;
+    &lt;div class=&quot;summary-grid&quot;&gt;
+      &lt;div class=&quot;summary-item&quot;&gt;&lt;strong&gt;意味はCAD側&lt;/strong&gt;&lt;span&gt;Fusionのface tagが「どの面か」を表す。荷重値や材料は解析recipe側に置く。&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;summary-item&quot;&gt;&lt;strong&gt;実行は毎回まっさら&lt;/strong&gt;&lt;span&gt;SALOMEはjobごとに新規起動。古いIDやHDFへ依存しない。&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;summary-item&quot;&gt;&lt;strong&gt;不確かなら停止&lt;/strong&gt;&lt;span&gt;面の分割・結合・欠落・曖昧照合で推測継続しない。&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p style=&quot;margin-top:12px&quot;&gt;製品構造は、モデル別Python recipeを使う&lt;strong&gt;Bを決定論的な実行核&lt;/strong&gt;にし、複数テンプレート向けの宣言層&lt;strong&gt;Cを将来Bの上へ追加&lt;/strong&gt;します。汎用SALOME DSLは作りません。&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;flow-title&quot;&gt;
+    &lt;h2 id=&quot;flow-title&quot;&gt;ワンクリックで通る5段階&lt;/h2&gt;
+    &lt;p&gt;Fusionの「CalculiX解析」を1回押すと、bundle作成からsolver完了通知まで非同期に進みます。&lt;/p&gt;
+    &lt;div class=&quot;flow&quot; role=&quot;img&quot; aria-label=&quot;Fusion、bundle、Bridge、SALOME、CalculiXの処理フロー&quot;&gt;
+      &lt;div class=&quot;flow-step&quot;&gt;&lt;span class=&quot;flow-icon&quot;&gt;1&lt;/span&gt;&lt;span&gt;&lt;strong&gt;Fusion&lt;/strong&gt;&lt;br&gt;&lt;small&gt;tag検査・STEP出力&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;flow-step&quot;&gt;&lt;span class=&quot;flow-icon&quot;&gt;2&lt;/span&gt;&lt;span&gt;&lt;strong&gt;Bundle&lt;/strong&gt;&lt;br&gt;&lt;small&gt;STEP + manifest + READY&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;flow-step&quot;&gt;&lt;span class=&quot;flow-icon&quot;&gt;3&lt;/span&gt;&lt;span&gt;&lt;strong&gt;Bridge&lt;/strong&gt;&lt;br&gt;&lt;small&gt;job制御・status・cancel&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;flow-step&quot;&gt;&lt;span class=&quot;flow-icon&quot;&gt;4&lt;/span&gt;&lt;span&gt;&lt;strong&gt;SALOME&lt;/strong&gt;&lt;br&gt;&lt;small&gt;再同定・HEXABLOCK&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;flow-step&quot;&gt;&lt;span class=&quot;flow-icon&quot;&gt;5&lt;/span&gt;&lt;span&gt;&lt;strong&gt;CalculiX&lt;/strong&gt;&lt;br&gt;&lt;small&gt;deck・ccx・収束検査&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;states&quot; aria-label=&quot;状態遷移&quot;&gt;
+      &lt;span class=&quot;state&quot;&gt;accepted&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span class=&quot;state&quot;&gt;validating&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span class=&quot;state&quot;&gt;importing&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span class=&quot;state&quot;&gt;matching_faces&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span class=&quot;state&quot;&gt;building_geometry&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span class=&quot;state&quot;&gt;meshing&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;branch-lines&quot; aria-label=&quot;meshing後および異常時の分岐&quot;&gt;
+      &lt;div class=&quot;branch&quot;&gt;&lt;strong&gt;prepare_and_run&lt;/strong&gt; → exporting_ccx → running_ccx → &lt;span class=&quot;state final&quot;&gt;succeeded&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;branch&quot;&gt;&lt;strong&gt;mesh_preview&lt;/strong&gt; → artifact検査 → &lt;span class=&quot;state final&quot;&gt;succeeded&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;branch&quot;&gt;&lt;strong&gt;全active state&lt;/strong&gt; → &lt;span class=&quot;state fail&quot;&gt;failed&lt;/span&gt; または &lt;span class=&quot;state&quot;&gt;cancelling&lt;/span&gt; → &lt;span class=&quot;state&quot;&gt;cancelled&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;callout&quot; aria-labelledby=&quot;c3d27-title&quot;&gt;
+    &lt;h2 id=&quot;c3d27-title&quot;&gt;重要な互換性訂正：C3D27はCalculiX 2.23に存在しない&lt;/h2&gt;
+    &lt;p&gt;SALOMEは27節点の&lt;strong&gt;HEXA27&lt;/strong&gt;を作れますが、CalculiX 2.23公式のsolid elementにはC3D27がありません。したがってUIで「C3D27」と表示して、そのままccxへ送る実装は禁止します。&lt;/p&gt;
+    &lt;ul&gt;
+      &lt;li&gt;solverで選べる要素は&lt;strong&gt;C3D20R（既定）&lt;/strong&gt;と&lt;strong&gt;C3D10&lt;/strong&gt;。&lt;/li&gt;
+      &lt;li&gt;必要なら別軸の&lt;code&gt;salome_mesh_type&lt;/code&gt;で「HEXA27（CalculiX非対応）」を&lt;code&gt;mesh_preview&lt;/code&gt;として選べる。&lt;/li&gt;
+      &lt;li&gt;&lt;code&gt;mesh_preview + HEXA27&lt;/code&gt;はMED/HDFを保存して成功。&lt;code&gt;prepare_and_run + HEXA27&lt;/code&gt;だけを&lt;code&gt;E_ELEMENT_UNSUPPORTED_CCX&lt;/code&gt;で停止する。&lt;/li&gt;
+      &lt;li&gt;HEXA27→C3D20Rは将来の明示操作に限る。自動downgradeはせず、変換をUIとmanifestに記録し、全mesh品質検査を再実行する。&lt;/li&gt;
+      &lt;li&gt;C3D27を直接解くにはCalculiX本体の新要素またはuser element開発が必要で、本仕様の範囲外。&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;ownership-title&quot;&gt;
+    &lt;h2 id=&quot;ownership-title&quot;&gt;どの情報を、どこが持つか&lt;/h2&gt;
+    &lt;div class=&quot;lanes&quot;&gt;
+      &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;Fusion Add-in&lt;/strong&gt;&lt;span&gt;face tag UI、Design-level registry、STEP前preflight、bundle出力、job開始、status表示。SALOME APIは直接呼ばない。&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;Bundle Writer&lt;/strong&gt;&lt;span&gt;&lt;code&gt;.staging&lt;/code&gt;、SHA-256、schema検査、原子的publish、最後のREADY作成。不完全bundleを見せない。&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;Bridge Runner&lt;/strong&gt;&lt;span&gt;global lock、path/version検査、fresh SALOME、child process、cancel、status。geometry固有処理は持たない。&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;Model Recipe&lt;/strong&gt;&lt;span&gt;geometry準備、HEXABLOCK/TET4 base、semantic group、mesh品質検査。process、ccx、statusは触らない。&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;Analysis Recipe&lt;/strong&gt;&lt;span&gt;材料、拘束、荷重、接触、step、output。occurrence UUIDとsemantic groupだけを参照する。&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;Exporter / Runner&lt;/strong&gt;&lt;span&gt;MED接続順をCalculiXへ変換しdeckを生成。ccxはexit codeだけでなく収束・STA・結果fileまで検査する。&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;tag-title&quot;&gt;
+    &lt;h2 id=&quot;tag-title&quot;&gt;Fusionのface tagは「解析の意味」だけを表す&lt;/h2&gt;
+    &lt;div class=&quot;two-col&quot;&gt;
+      &lt;div class=&quot;subpanel&quot;&gt;
+        &lt;h3&gt;タグの正本&lt;/h3&gt;
+        &lt;ul&gt;
+          &lt;li&gt;対象はsolid bodyのfaceのみ。&lt;/li&gt;&lt;li&gt;occurrence固有。component全instanceへ自動展開しない。&lt;/li&gt;
+          &lt;li&gt;不変UUID + 可変ASCII名 + 分類。&lt;/li&gt;&lt;li&gt;名前は&lt;code&gt;[A-Z][A-Z0-9_]{0,63}&lt;/code&gt;、case-insensitiveで一意。&lt;/li&gt;
+          &lt;li&gt;分類：constraint / load / contact / generic。&lt;/li&gt;&lt;li&gt;1 tagに複数face、1 faceに複数tagを許可。&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;subpanel&quot;&gt;
+        &lt;h3&gt;Fusionに置かない情報&lt;/h3&gt;
+        &lt;ul&gt;&lt;li&gt;拘束DOFや荷重値。&lt;/li&gt;&lt;li&gt;材料定数・非線形則。&lt;/li&gt;&lt;li&gt;接触pair、primary/secondary、摩擦。&lt;/li&gt;&lt;li&gt;解析step・出力要求。&lt;/li&gt;&lt;/ul&gt;
+        &lt;p&gt;接触は候補面だけをtagし、physicsはAnalysis Recipeへ置きます。&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;callout info&quot; style=&quot;margin-top:12px&quot;&gt;&lt;strong&gt;Selection Setはmirror&lt;/strong&gt;&lt;p&gt;&lt;code&gt;CCX::&amp;lt;NAME&amp;gt;&lt;/code&gt;は見やすさのためregistryから再生成できますが、正本ではありません。Selection Setの手編集をregistryへ自動逆流させません。&lt;/p&gt;&lt;/div&gt;
+    &lt;details&gt;
+      &lt;summary&gt;registry memberの固定schema&lt;/summary&gt;
+      &lt;div&gt;&lt;p&gt;各tagは&lt;code&gt;tag_id&lt;/code&gt;、&lt;code&gt;name&lt;/code&gt;、&lt;code&gt;kind&lt;/code&gt;を持ち、各memberは&lt;code&gt;occurrence_id&lt;/code&gt;、&lt;code&gt;occurrence_token&lt;/code&gt;、&lt;code&gt;occurrence_path&lt;/code&gt;、&lt;code&gt;native_face_token&lt;/code&gt;を持ちます。nameを変更してもUUIDは変えません。&lt;/p&gt;&lt;/div&gt;
+    &lt;/details&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;bundle-title&quot;&gt;
+    &lt;h2 id=&quot;bundle-title&quot;&gt;bundleは壊れない順序で公開する&lt;/h2&gt;
+    &lt;div class=&quot;bundle&quot;&gt;
+      &lt;div class=&quot;file-stack&quot; aria-label=&quot;bundleファイル構成&quot;&gt;
+        &lt;div class=&quot;file&quot;&gt;geometry.step&lt;/div&gt;&lt;div class=&quot;file&quot;&gt;manifest.cae.json&lt;/div&gt;&lt;div class=&quot;file ready&quot;&gt;READY ← 最後に作る&lt;/div&gt;&lt;div class=&quot;file&quot;&gt;status.cae.json&lt;/div&gt;&lt;div class=&quot;file&quot;&gt;output/（mesh.med / HDF / deck / result）&lt;/div&gt;&lt;div class=&quot;file&quot;&gt;logs/&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;p&gt;&lt;code&gt;&amp;lt;root&amp;gt;/&amp;lt;design&amp;gt;/&amp;lt;timestamp&amp;gt;_&amp;lt;bundle-id&amp;gt;/&lt;/code&gt;を毎回新規作成し、公開後のSTEPとmanifestは変更しません。&lt;/p&gt;
+        &lt;ol&gt;&lt;li&gt;&lt;code&gt;.staging&lt;/code&gt;にSTEPを書き出す。&lt;/li&gt;&lt;li&gt;成功、size、SHA-256を確認する。&lt;/li&gt;&lt;li&gt;manifestをschema検査する。&lt;/li&gt;&lt;li&gt;&lt;code&gt;output/&lt;/code&gt;、&lt;code&gt;logs/&lt;/code&gt;、revision 0 / accepted statusを作る。&lt;/li&gt;&lt;li&gt;final directoryへ移動する。&lt;/li&gt;&lt;li&gt;READYを最後に作る。&lt;/li&gt;&lt;li&gt;&lt;code&gt;cae-bridge.exe run &quot;&amp;lt;bundle&amp;gt;&quot;&lt;/code&gt;を非同期起動する。&lt;/li&gt;&lt;/ol&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p style=&quot;margin-top:12px&quot;&gt;既定rootは&lt;code&gt;%USERPROFILE%\Documents\FusionCalculiXBridge&lt;/code&gt;。設定画面で変更し、global設定は&lt;code&gt;%APPDATA%\FusionCalculiXBridge\settings.json&lt;/code&gt;へ保存します。Designごとに&lt;code&gt;mesh_recipe_id&lt;/code&gt;、&lt;code&gt;analysis_recipe_id&lt;/code&gt;、&lt;code&gt;solver_element_type&lt;/code&gt;、&lt;code&gt;salome_mesh_type&lt;/code&gt;、&lt;code&gt;run_action&lt;/code&gt;を保持します。Design別root overrideはBでは設けません。&lt;/p&gt;
+    &lt;details&gt;
+      &lt;summary&gt;manifestに保存する情報と有効なmesh組合せ&lt;/summary&gt;
+      &lt;div&gt;
+        &lt;p&gt;top-levelに&lt;code&gt;schema_version&lt;/code&gt;、&lt;code&gt;bundle_id&lt;/code&gt;、&lt;code&gt;source&lt;/code&gt;、&lt;code&gt;units&lt;/code&gt;、&lt;code&gt;geometry&lt;/code&gt;、&lt;code&gt;run_request&lt;/code&gt;、&lt;code&gt;mesh_request&lt;/code&gt;、&lt;code&gt;occurrences&lt;/code&gt;、&lt;code&gt;face_sets&lt;/code&gt;を持ちます。source design ID/name/Fusion version、mm/mm2/rad、STEP file/hash/size/temp ID有無/body数、run actionとrecipe IDを記録します。&lt;/p&gt;
+        &lt;p&gt;occurrenceにはUUID/path/component/body/transform/volume/centroid/bbox/face・edge・solid数/surface-type histogram/topology fingerprint、tagged faceにはtag UUID/name/kind、occurrence/body参照、native token/temp ID、surface type/area/centroid/bbox/面上point/outward normal/edge・loop数/adjacency signatureを保存します。&lt;/p&gt;
+        &lt;p class=&quot;scroll-hint&quot;&gt;表は横にスクロールできます。&lt;/p&gt;
+        &lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;run_request.action&lt;/th&gt;&lt;th&gt;analysis_recipe_id&lt;/th&gt;&lt;th&gt;solver_element_type&lt;/th&gt;&lt;th&gt;salome_mesh_type&lt;/th&gt;&lt;th&gt;動作&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+          &lt;tr&gt;&lt;td&gt;prepare_and_run&lt;/td&gt;&lt;td&gt;登録ID・必須&lt;/td&gt;&lt;td&gt;C3D20R&lt;/td&gt;&lt;td&gt;HEXA20&lt;/td&gt;&lt;td&gt;ccxまで&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td&gt;prepare_and_run&lt;/td&gt;&lt;td&gt;登録ID・必須&lt;/td&gt;&lt;td&gt;C3D10&lt;/td&gt;&lt;td&gt;TETRA10&lt;/td&gt;&lt;td&gt;ccxまで&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td&gt;mesh_preview&lt;/td&gt;&lt;td&gt;null・必須&lt;/td&gt;&lt;td&gt;null&lt;/td&gt;&lt;td&gt;HEXA27&lt;/td&gt;&lt;td&gt;mesh.med / salome_study.hdf&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;&lt;/table&gt;
+        &lt;p&gt;Designの&lt;code&gt;run_action&lt;/code&gt;を&lt;code&gt;run_request.action&lt;/code&gt;へserializeします。mesh recipeは全actionで必須。previewではanalysis recipeとsolver elementをJSON nullにするconditional schemaです。HEXA27と&lt;code&gt;prepare_and_run&lt;/code&gt;の組合せは&lt;code&gt;E_ELEMENT_UNSUPPORTED_CCX&lt;/code&gt;。任意command、Python、raw keyword、許可外pathはmanifestに入れません。&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/details&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;gate-title&quot;&gt;
+    &lt;h2 id=&quot;gate-title&quot;&gt;4つの安全gate&lt;/h2&gt;
+    &lt;p&gt;問題の発見を後段へ持ち越さず、最も早い段階で止めます。&lt;/p&gt;
+    &lt;div class=&quot;gate-line&quot;&gt;
+      &lt;div class=&quot;gate&quot;&gt;&lt;strong&gt;1 · Fusion&lt;/strong&gt;&lt;small&gt;tag tokenがexactly-one。split / merge / missingならSTEP前に停止・highlight・再指定。&lt;/small&gt;&lt;/div&gt;
+      &lt;div class=&quot;gate&quot;&gt;&lt;strong&gt;2 · Import&lt;/strong&gt;&lt;small&gt;STEP hash、body数、bbox、volume、mm/mm2/radを検査。単位を自動scaleしない。&lt;/small&gt;&lt;/div&gt;
+      &lt;div class=&quot;gate&quot;&gt;&lt;strong&gt;3 · Matching&lt;/strong&gt;&lt;small&gt;solidとfaceを幾何・法線・隣接でscore。最低点とambiguity marginの両方が必要。&lt;/small&gt;&lt;/div&gt;
+      &lt;div class=&quot;gate&quot;&gt;&lt;strong&gt;4 · Solve&lt;/strong&gt;&lt;small&gt;mesh品質、材料一意性、contact、deck、収束、FRD/DATを検査。&lt;/small&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;callout good&quot; style=&quot;margin-top:13px&quot;&gt;&lt;strong&gt;CAD更新で許可すること&lt;/strong&gt;&lt;p&gt;寸法・位置・面積・bboxの連続的な変更は許可。solid / face / edgeの分割・結合、tag面欠落、想定外の接続変更はtopology contract違反として停止します。face番号順へのfallbackは禁止です。&lt;/p&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;signature-title&quot;&gt;
+    &lt;h2 id=&quot;signature-title&quot;&gt;IDではなく、幾何signatureで再同定する&lt;/h2&gt;
+    &lt;div class=&quot;two-col&quot;&gt;
+      &lt;div class=&quot;subpanel&quot;&gt;&lt;h3&gt;Solid matching&lt;/h3&gt;&lt;p&gt;face/edge/solid数、volume、centroid、bbox、surface-type histogram、adjacency、occurrence transformを組み合わせます。&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;subpanel&quot;&gt;&lt;h3&gt;Face matching&lt;/h3&gt;&lt;p&gt;surface type、area、bbox、面上point、outward normal、edge/loop数、adjacent-face signatureを組み合わせます。&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p style=&quot;margin-top:11px&quot;&gt;Fusion tokenはFusion内のpreflight用、STEP temp IDはそのbundle内の補助キーです。いずれも永続外部IDにはしません。採用条件は&lt;code&gt;score &amp;gt;= recipe.minimum_score&lt;/code&gt;かつ&lt;code&gt;best_score - second_score &amp;gt;= recipe.ambiguity_margin&lt;/code&gt;です。候補scoreと採否理由は&lt;code&gt;logs/face_mapping_report.json&lt;/code&gt;へ保存します。&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;mesh-title&quot;&gt;
+    &lt;h2 id=&quot;mesh-title&quot;&gt;meshとelementの契約&lt;/h2&gt;
+    &lt;p class=&quot;scroll-hint&quot;&gt;表は横にスクロールできます。&lt;/p&gt;
+    &lt;table aria-label=&quot;要素対応表&quot;&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th&gt;選択名&lt;/th&gt;&lt;th&gt;Base&lt;/th&gt;&lt;th&gt;二次化&lt;/th&gt;&lt;th&gt;CalculiX&lt;/th&gt;&lt;th&gt;順序&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;&lt;strong&gt;C3D20R&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;HEXABLOCK HE8&lt;/td&gt;&lt;td&gt;mesh全体→HEXA20&lt;/td&gt;&lt;td class=&quot;ok&quot;&gt;S1–S6 / 対応&lt;/td&gt;&lt;td&gt;1・既定&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;&lt;strong&gt;C3D10&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;TET4（例：Netgen）&lt;/td&gt;&lt;td&gt;mesh全体→TETRA10&lt;/td&gt;&lt;td class=&quot;ok&quot;&gt;S1–S4 / 対応&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;&lt;strong&gt;HEXA27&lt;/strong&gt;&lt;br&gt;&lt;small&gt;SALOME-only&lt;/small&gt;&lt;/td&gt;&lt;td&gt;HEXABLOCK HE8&lt;/td&gt;&lt;td&gt;mesh全体→HEXA27&lt;/td&gt;&lt;td class=&quot;no&quot;&gt;C3D27なし / 実行拒否&lt;/td&gt;&lt;td&gt;preview&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;p style=&quot;margin-top:10px&quot;&gt;HEXの既定generatorはHEXABLOCKです。SMESH Map/Sweepはrecipe内の補助に限定します。meshの一部だけを二次化せず、MED/SALOMEとCalculiXのnode orderおよびelement surfaceをfixtureで検証します。&lt;/p&gt;
+    &lt;div class=&quot;two-col&quot;&gt;
+      &lt;div class=&quot;subpanel&quot;&gt;&lt;h3&gt;mesh合格条件&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;選択要素以外がない&lt;/li&gt;&lt;li&gt;未mesh solidがない&lt;/li&gt;&lt;li&gt;非正体積と0以下のscaled Jacobianがない&lt;/li&gt;&lt;li&gt;&lt;code&gt;minimum_scaled_jacobian&lt;/code&gt;以上&lt;/li&gt;&lt;li&gt;semantic groupが非空&lt;/li&gt;&lt;li&gt;全volumeにmaterialが一意&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;任意の高い&lt;code&gt;warning_scaled_jacobian&lt;/code&gt;は警告に使います。&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;subpanel&quot;&gt;&lt;h3&gt;Model Recipeの境界&lt;/h3&gt;&lt;pre&gt;validate_input(context)
+prepare_geometry(context)
+build_mesh(context)
+build_groups(context)
+validate_mesh(context)&lt;/pre&gt;&lt;p&gt;process起動、manifest直接読込、ccx、任意出力、status更新は禁止。&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;details&gt;
+      &lt;summary&gt;Connectivity規範候補とrelease gate&lt;/summary&gt;
+      &lt;div&gt;&lt;p&gt;以下はMED規約とCalculiX公式図から導出した候補です。SALOME 9.16.x実出力の1要素golden fixtureで全node、全surface法線、detJが通るまでexporterをreleaseしません。&lt;/p&gt;&lt;p&gt;CCX connectivity位置 ← SALOME位置（1-based）:&lt;/p&gt;&lt;pre&gt;HEX20:
+1,4,3,2,5,8,7,6,12,11,10,9,16,15,14,13,17,20,19,18
+
+TETRA10:
+1,3,2,4,7,6,5,8,10,9&lt;/pre&gt;&lt;p&gt;S番号はSALOME face IDに直結せず、変換後corner-node集合で決めます。&lt;/p&gt;&lt;pre&gt;HEX:
+S1 1-2-3-4   S2 5-8-7-6   S3 1-5-6-2
+S4 2-6-7-3   S5 3-7-8-4   S6 4-8-5-1
+
+TET:
+S1 1-2-3   S2 1-4-2   S3 2-4-3   S4 3-4-1&lt;/pre&gt;&lt;p&gt;最終permutation後、C3D20Rは2×2×2点、C3D10は4点で&lt;code&gt;detJ &amp;gt; eps_J&lt;/code&gt;を追加検査します。独立計算は二次形状関数と全20/10節点を使います。最大corner edge長を&lt;code&gt;h_e&lt;/code&gt;、無次元recipe値を&lt;code&gt;tau_J&lt;/code&gt;として&lt;code&gt;eps_J = tau_J × h_e³&lt;/code&gt;とします。&lt;/p&gt;&lt;/div&gt;
+    &lt;/details&gt;
+    &lt;details&gt;
+      &lt;summary&gt;曲面上の中間節点を守る&lt;/summary&gt;
+      &lt;div&gt;&lt;p&gt;HEXA20/TETRA10は&lt;code&gt;ConvertToQuadratic(theForce3d=0, theToBiQuad=False)&lt;/code&gt;、HEXA27 previewは&lt;code&gt;theToBiQuad=True&lt;/code&gt;をmesh全体へ使います。&lt;code&gt;theForce3d=1&lt;/code&gt;の暗黙弦中点は禁止します。&lt;/p&gt;&lt;p&gt;&lt;code&gt;HasShapeToMesh()&lt;/code&gt;だけでなく境界nodeとCAD subshapeのassociationを確認し、変換後の全境界中間節点が対応CAD edge/faceから&lt;code&gt;quadratic_projection_tolerance&lt;/code&gt;以内か検査します。associationがなければ明示CAD投影を実装するか&lt;code&gt;E_MESH_FAILED&lt;/code&gt;で停止します。&lt;/p&gt;&lt;/div&gt;
+    &lt;/details&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;analysis-title&quot;&gt;
+    &lt;h2 id=&quot;analysis-title&quot;&gt;解析physicsはAnalysis Recipeへ&lt;/h2&gt;
+    &lt;p&gt;&lt;code&gt;mesh_recipe_id&lt;/code&gt;、&lt;code&gt;analysis_recipe_id&lt;/code&gt;、&lt;code&gt;solver_element_type&lt;/code&gt;、&lt;code&gt;salome_mesh_type&lt;/code&gt;を分離します。Analysis Recipeはoccurrence UUIDとsemantic groupだけを参照し、node/element/SALOME IDには依存しません。&lt;/p&gt;
+    &lt;div class=&quot;two-col&quot;&gt;
+      &lt;div class=&quot;subpanel&quot;&gt;&lt;h3&gt;表現するもの&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;線形静解析&lt;/li&gt;&lt;li&gt;幾何学的非線形&lt;/li&gt;&lt;li&gt;接触非線形&lt;/li&gt;&lt;li&gt;材料非線形&lt;/li&gt;&lt;li&gt;これらの組合せ&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+      &lt;div class=&quot;subpanel&quot;&gt;&lt;h3&gt;deckの分割&lt;/h3&gt;&lt;pre&gt;job.inp
+ ├─ mesh.inc
+ ├─ physics.inc
+ └─ output.inc&lt;/pre&gt;&lt;p&gt;高度なkeywordはcatalogへ事前登録した信頼済み&lt;code&gt;.inc&lt;/code&gt;だけを許可します。&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p style=&quot;margin-top:10px&quot;&gt;contactはprimary/secondaryの存在、非空、別surface、element surface対応、orientation、面積、名前一意性を検査します。solver成功はexit 0、fatalなし、STA完了、非線形収束、必要なFRD/DAT非空のすべてが条件です。&lt;/p&gt;
+    &lt;details&gt;&lt;summary&gt;Analysis Recipeの型付きinterface&lt;/summary&gt;&lt;div&gt;&lt;p&gt;&lt;code&gt;validate_model&lt;/code&gt;、&lt;code&gt;define_materials&lt;/code&gt;、&lt;code&gt;define_boundaries&lt;/code&gt;、&lt;code&gt;define_loads&lt;/code&gt;、&lt;code&gt;define_contacts&lt;/code&gt;、&lt;code&gt;define_steps&lt;/code&gt;、&lt;code&gt;define_outputs&lt;/code&gt;を実装します。&lt;/p&gt;&lt;/div&gt;&lt;/details&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;runtime-title&quot;&gt;
+    &lt;h2 id=&quot;runtime-title&quot;&gt;job制御・log・security&lt;/h2&gt;
+    &lt;details open&gt;&lt;summary&gt;1 job・crash・再実行&lt;/summary&gt;&lt;div&gt;&lt;p&gt;current user単位のWindows named mutexと&lt;code&gt;bridge.lock.json&lt;/code&gt;で同時1 jobにします。lockはbundle/run ID、Bridge PID、acquired/heartbeat時刻を保持。activeな同一bundleの再投入は既存statusを返し、terminal bundleは再実行しません。&lt;/p&gt;&lt;p&gt;heartbeatがstaleでPIDもなければ&lt;code&gt;cae-bridge.exe reconcile&lt;/code&gt;が&lt;code&gt;E_BRIDGE_CRASHED&lt;/code&gt;でfailedに確定します。途中artifactからresumeせず、新bundleを作ります。&lt;/p&gt;&lt;/div&gt;&lt;/details&gt;
+    &lt;details open&gt;&lt;summary&gt;statusはatomic・単一writer&lt;/summary&gt;&lt;div&gt;&lt;p&gt;statusは&lt;code&gt;schema_version&lt;/code&gt;、&lt;code&gt;revision&lt;/code&gt;、&lt;code&gt;bundle_id&lt;/code&gt;、&lt;code&gt;run_id&lt;/code&gt;、&lt;code&gt;state&lt;/code&gt;、&lt;code&gt;result_kind&lt;/code&gt;、&lt;code&gt;created_at&lt;/code&gt;、&lt;code&gt;updated_at&lt;/code&gt;、&lt;code&gt;stage_started_at&lt;/code&gt;、&lt;code&gt;heartbeat_at&lt;/code&gt;、&lt;code&gt;bridge_pid&lt;/code&gt;、&lt;code&gt;child_pid&lt;/code&gt;、&lt;code&gt;progress&lt;/code&gt;、&lt;code&gt;error&lt;/code&gt;を持ちます。Bundle WriterがREADY前にrevision 0 / acceptedを作り、以後Bridgeだけが一時fileをflushしてatomic replaceします。&lt;/p&gt;&lt;p&gt;heartbeatは5秒以下、既定stale判定は30秒。stage deadline超過は&lt;code&gt;E_STAGE_TIMEOUT&lt;/code&gt;です。Fusionはshare violation、rename間のfile不在、parse失敗をretryし、破損JSONを採用しません。&lt;/p&gt;&lt;/div&gt;&lt;/details&gt;
+    &lt;details open&gt;&lt;summary&gt;cancelとprocess tree&lt;/summary&gt;&lt;div&gt;&lt;p&gt;&lt;code&gt;cae-bridge.exe cancel&lt;/code&gt;でcancellingへ遷移し、Windows Job ObjectでSALOME/ccxのprocess treeを終了します。logを可能な限りflushしてcancelledへ。solver完了と競合した場合はsingle-writer revisionで先に確定したterminal stateを保持し、既にsucceededならcancelはno-opです。failure/cancelでbundleを削除しません。&lt;/p&gt;&lt;/div&gt;&lt;/details&gt;
+    &lt;details open&gt;&lt;summary&gt;生logを必ず残す&lt;/summary&gt;&lt;div&gt;&lt;p&gt;成功・失敗・cancelのすべてでSALOME/ccxのstdout/stderrを別taskで同時drainし、byte列を無加工・無切捨てで保存します。主要fileは&lt;code&gt;bridge.log&lt;/code&gt;、&lt;code&gt;salome_stdout.raw.log&lt;/code&gt;、&lt;code&gt;salome_stderr.raw.log&lt;/code&gt;、&lt;code&gt;salome_script.log&lt;/code&gt;、&lt;code&gt;step_import.log&lt;/code&gt;、&lt;code&gt;geom.log&lt;/code&gt;、&lt;code&gt;hexablock.log&lt;/code&gt;、&lt;code&gt;smesh.log&lt;/code&gt;、&lt;code&gt;mesh_validation.json&lt;/code&gt;、&lt;code&gt;face_mapping_report.json&lt;/code&gt;、&lt;code&gt;ccx_stdout.raw.log&lt;/code&gt;、&lt;code&gt;ccx_stderr.raw.log&lt;/code&gt;、&lt;code&gt;command.json&lt;/code&gt;、&lt;code&gt;environment.safe.json&lt;/code&gt;、&lt;code&gt;log_index.json&lt;/code&gt;です。&lt;/p&gt;&lt;p&gt;error時はSALOME work directory全体、部分HDF/MED/mesh.inc/deck、command、安全な環境情報、回収可能な全streamを保持します。log indexはrelative path、SHA-256、size、created/closed timestamp、producer stage、complete、終了理由を持ちます。&lt;/p&gt;&lt;p&gt;実行前に空き容量を見積り、不足は&lt;code&gt;E_DISK_SPACE&lt;/code&gt;。active/failed/cancelled bundleは自動削除せず、quota整理は古いsucceededだけです。書込み不能はprocess treeを止め&lt;code&gt;E_LOG_IO&lt;/code&gt;とします。&lt;/p&gt;&lt;/div&gt;&lt;/details&gt;
+    &lt;details open&gt;&lt;summary&gt;実行できるものを絞る&lt;/summary&gt;&lt;div&gt;&lt;p&gt;network・管理者権限は不要。登録済みrecipeだけを許可し、任意command、Python、raw keyword、root外pathを拒否します。executable versionを検査し、artifactはcurrent-user限定ACLで作成。child環境はallowlistで構築してsecretを継承せず、raw log自体は改変しません。&lt;/p&gt;&lt;/div&gt;&lt;/details&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;errors-title&quot;&gt;
+    &lt;h2 id=&quot;errors-title&quot;&gt;エラーは「どこで・なぜ」を構造化する&lt;/h2&gt;
+    &lt;p&gt;statusのerrorは&lt;code&gt;code&lt;/code&gt;、enumの&lt;code&gt;stage&lt;/code&gt;、&lt;code&gt;message&lt;/code&gt;、nullableの&lt;code&gt;tag&lt;/code&gt;、&lt;code&gt;timestamp&lt;/code&gt;、&lt;code&gt;retryable&lt;/code&gt;、nullableのprocess/native cause、複数の&lt;code&gt;details_files&lt;/code&gt;を持ちます。&lt;/p&gt;
+    &lt;p class=&quot;scroll-hint&quot;&gt;表は横にスクロールできます。&lt;/p&gt;
+    &lt;table aria-label=&quot;エラーコード一覧&quot;&gt;&lt;tbody&gt;
+      &lt;tr&gt;&lt;th&gt;tag&lt;/th&gt;&lt;td&gt;E_TAG_INVALID · E_TAG_TOPOLOGY_CHANGED&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;bundle&lt;/th&gt;&lt;td&gt;E_EXPORT_FAILED · E_HASH_MISMATCH · E_SCHEMA_UNSUPPORTED&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;STEP&lt;/th&gt;&lt;td&gt;E_STEP_IMPORT_FAILED · E_UNIT_MISMATCH&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;matching&lt;/th&gt;&lt;td&gt;E_BODY_NOT_FOUND · E_FACE_NOT_FOUND · E_FACE_AMBIGUOUS · E_TAG_MEMBER_COUNT&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;recipe&lt;/th&gt;&lt;td&gt;E_RECIPE_NOT_FOUND · E_TOPOLOGY_CHANGED&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;mesh&lt;/th&gt;&lt;td&gt;E_MESH_FAILED · E_MESH_MIXED_ELEMENTS · E_MESH_QUALITY&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;solver&lt;/th&gt;&lt;td&gt;E_ELEMENT_UNSUPPORTED_CCX · E_CCX_INPUT · E_CCX_SOLVE · E_CCX_NONCONVERGENCE · E_CCX_RESULT_MISSING&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;concurrency&lt;/th&gt;&lt;td&gt;E_JOB_BUSY&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;runtime&lt;/th&gt;&lt;td&gt;E_DISK_SPACE · E_PERMISSION · E_VERSION_MISMATCH · E_PROCESS_START · E_STAGE_TIMEOUT · E_BRIDGE_CRASHED · E_STATUS_IO · E_LOG_IO&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;&lt;/table&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;test-title&quot;&gt;
+    &lt;h2 id=&quot;test-title&quot;&gt;受入れscenario&lt;/h2&gt;
+    &lt;div class=&quot;roadmap&quot; aria-label=&quot;受入れシナリオの流れ&quot;&gt;
+      &lt;div class=&quot;phase&quot;&gt;&lt;strong&gt;タグ付け&lt;/strong&gt;&lt;p&gt;2 bodyに拘束・荷重・接触候補面を設定。&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;phase&quot;&gt;&lt;strong&gt;初回解析&lt;/strong&gt;&lt;p&gt;1クリックでfresh SALOME、C3D20R、非線形contactを完了。&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;phase&quot;&gt;&lt;strong&gt;寸法更新&lt;/strong&gt;&lt;p&gt;CAD寸法を変え、同じ操作で再解析成功。&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;phase&quot;&gt;&lt;strong&gt;安全停止&lt;/strong&gt;&lt;p&gt;tagged faceをsplitするとSTEP前に止まり、再指定を要求。&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;details open&gt;&lt;summary&gt;Test matrix&lt;/summary&gt;&lt;div&gt;&lt;p&gt;unit testはregistry、原子的bundle、schema/hash、matching、topology、atomic status/revision/heartbeat、crash reconcile、cancel race、raw log byte/hash/disk failure、deck、connectivity/surface、曲面投影、scaled Jacobian、全二次節点detJを対象にします。&lt;/p&gt;&lt;p&gt;integration testはC3D20R、C3D10、&lt;code&gt;mesh_preview + HEXA27&lt;/code&gt;成功、&lt;code&gt;prepare_and_run + HEXA27&lt;/code&gt;拒否、2 body contact、寸法追従、split、曖昧照合、非正体積/負detJ、空group、material欠落、Bridge crash、stale、disk/permission failureを含みます。&lt;/p&gt;&lt;/div&gt;&lt;/details&gt;
+    &lt;details open&gt;&lt;summary&gt;数値oracle&lt;/summary&gt;&lt;div&gt;&lt;p&gt;brick/solidは解析解またはversion管理したgolden resultと、変位・反力・代表応力・全体平衡残差をRecipe固有許容差で比較します。S1-S6/S1-S4を個別pressure loadし方向と大きさを確認。非対称・曲面fixtureで順序/法線反転を露出させます。&lt;/p&gt;&lt;p&gt;contactは外力・反力・contact forceの釣合い、penetration上限、収束step数を検査します。golden resultと許容差にSALOME/CalculiX versionを記録します。&lt;/p&gt;&lt;/div&gt;&lt;/details&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;evolution-title&quot;&gt;
+    &lt;h2 id=&quot;evolution-title&quot;&gt;Bから製品版Cへ&lt;/h2&gt;
+    &lt;div class=&quot;roadmap&quot;&gt;
+      &lt;div class=&quot;phase&quot;&gt;&lt;strong&gt;B + C3D20R&lt;/strong&gt;&lt;p&gt;代表モデル1件を決定論的recipeで完成。&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;phase&quot;&gt;&lt;strong&gt;C3D10&lt;/strong&gt;&lt;p&gt;同じcontractへ二次tetraを追加。&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;phase&quot;&gt;&lt;strong&gt;複数モデル&lt;/strong&gt;&lt;p&gt;2件目・3件目を実装し、重複だけを抽出。&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;phase&quot;&gt;&lt;strong&gt;宣言層C&lt;/strong&gt;&lt;p&gt;Template RegistryをB上へ追加。任意SALOME DSLにはしない。&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p style=&quot;margin-top:11px&quot;&gt;Cが渡せるのはtopology profile、semantic group requirement、mesh parameter、recipe ID、element type、型付きphysics parameterです。geometry固有blockingは登録済みModel Recipeに残します。&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;scope-title&quot;&gt;
+    &lt;h2 id=&quot;scope-title&quot;&gt;Bで行わないこと&lt;/h2&gt;
+    &lt;p&gt;Mac/Linux、remote/server、HTTP service、並列job、初見の任意CADへの完全自動HEX、shell/beam、edge/vertex/body tag GUI、Fusion上のphysics編集、FRD自動可視化、汎用SALOME DSLはBの対象外です。結果はfile保存とoutput folderを開くところまでです。&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;implementation-title&quot;&gt;
+    &lt;h2 id=&quot;implementation-title&quot;&gt;実装計画で具体値を固定するもの&lt;/h2&gt;
+    &lt;p&gt;ここは設計方針を変える未決事項ではなく、実装開始時にfixtureと数値を確定する項目です。&lt;/p&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Fusion Design内registryの保存APIとschema migration。&lt;/li&gt;
+      &lt;li&gt;matchingの&lt;code&gt;minimum_score&lt;/code&gt;、&lt;code&gt;ambiguity_margin&lt;/code&gt;、幾何量の絶対/相対tolerance。&lt;/li&gt;
+      &lt;li&gt;SALOME 9.16.xのHEXA20/HEXA27/TETRA10 node orderingとCalculiX 2.23 surface orderingのgolden fixture。&lt;/li&gt;
+      &lt;li&gt;最初のHEXABLOCK対象geometry、&lt;code&gt;quadratic_projection_tolerance&lt;/code&gt;、scaled Jacobian閾値、&lt;code&gt;detj_relative_tolerance&lt;/code&gt;。&lt;/li&gt;
+      &lt;li&gt;最初のAnalysis Recipeの材料、荷重、接触、stepの具体値。&lt;/li&gt;
+      &lt;li&gt;Windows Job Object、stage deadline、heartbeat/stale閾値、PID確認。&lt;/li&gt;
+      &lt;li&gt;disk min/estimate/safety factor、log retention期間と容量上限。ただしerror時のraw log無切捨ては変更しない。&lt;/li&gt;
+      &lt;li&gt;数値oracleのgolden resultと変位・反力・応力・contact・平衡残差の許容差。&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;requirements-title&quot;&gt;
+    &lt;h2 id=&quot;requirements-title&quot;&gt;規範要件ID対応表&lt;/h2&gt;
+    &lt;p&gt;MD版との意味一致を検査するための索引です。詳細は折りたたんでいます。&lt;/p&gt;
+    &lt;details&gt;&lt;summary&gt;System・Tag・Settings（SYS / TAG / CFG）&lt;/summary&gt;&lt;div&gt;&lt;table class=&quot;req-table&quot;&gt;&lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;SYS-001&lt;/td&gt;&lt;td&gt;Windows 11 x64の同一PC上でFusion、SALOME 9.16.x、CalculiX 2.23を使う。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;SYS-002&lt;/td&gt;&lt;td&gt;Bを決定論的実行核にし、将来Cを制約付き宣言層としてB上へ載せる。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;SYS-003&lt;/td&gt;&lt;td&gt;「CalculiX解析」1操作でbundle、SALOME、deck、ccx、通知まで行う。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;SYS-004&lt;/td&gt;&lt;td&gt;Bridgeは非同期CLI、Fusionはstatus JSONをpoll。BでHTTP serviceは使わない。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;SYS-005&lt;/td&gt;&lt;td&gt;global 1 job。競合はE_JOB_BUSY。Fusion終了後も継続し、取消はprocess treeを止めbundleを残す。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;TAG-001&lt;/td&gt;&lt;td&gt;タグ対象はsolid faceのみ、occurrence固有。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;TAG-002&lt;/td&gt;&lt;td&gt;不変UUID、可変ASCII名、分類。名前regexとcase-insensitive一意性を強制。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;TAG-003&lt;/td&gt;&lt;td&gt;多対多membership。分類はconstraint / load / contact / generic。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;TAG-004&lt;/td&gt;&lt;td&gt;Design-level JSON registryが正本、CCX Selection Setはmirror。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;TAG-005&lt;/td&gt;&lt;td&gt;STEP前exactly-one。split / merge / missingはE_TAG_TOPOLOGY_CHANGEDで公開前停止。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;TAG-006&lt;/td&gt;&lt;td&gt;Fusionは接触候補面だけ。pair、side、摩擦はAnalysis Recipe。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;CFG-001&lt;/td&gt;&lt;td&gt;面タグを設定、面タグを管理、CalculiX解析、設定の4 command。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;CFG-002&lt;/td&gt;&lt;td&gt;既定rootとAPPDATA設定fileを使い、設定画面で変更可能。&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/details&gt;
+    &lt;details&gt;&lt;summary&gt;Bundle・Matching（BND / MAP）&lt;/summary&gt;&lt;div&gt;&lt;table class=&quot;req-table&quot;&gt;&lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;BND-001&lt;/td&gt;&lt;td&gt;versioned immutable bundle。STEP、manifest、READY、status、output、logsが必須。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;BND-002&lt;/td&gt;&lt;td&gt;stagingでSTEP/hash/schemaを検査し、output/logsとaccepted statusを初期化してfinal移動後READYを最後に作る。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;BND-003&lt;/td&gt;&lt;td&gt;登録recipe IDだけ。任意command/Python/path/raw keywordは禁止。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;BND-004&lt;/td&gt;&lt;td&gt;wantTempIds=true。ただしtemp IDはbundle内補助キーで永続IDではない。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;BND-005&lt;/td&gt;&lt;td&gt;mm / mm2 / radをSALOME import後検証。不一致はE_UNIT_MISMATCHで停止し自動scaleしない。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;MAP-001&lt;/td&gt;&lt;td&gt;IDや列順でなく、幾何signature、配置、隣接でsolid/faceを照合。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;MAP-002&lt;/td&gt;&lt;td&gt;minimum scoreとambiguity marginを必須にし、欠落・複数・曖昧は停止。番号fallback禁止。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;MAP-003&lt;/td&gt;&lt;td&gt;連続的寸法変更は許可、topology split/merge/missingは停止しmapping reportを保存。&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/details&gt;
+    &lt;details&gt;&lt;summary&gt;Runtime・Mesh（RUN / MSH）&lt;/summary&gt;&lt;div&gt;&lt;table class=&quot;req-table&quot;&gt;&lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;RUN-001&lt;/td&gt;&lt;td&gt;Add-in、Writer、Bridge、Adapter、Model Recipe、Exporter、Analysis/Builderを責務分離。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;RUN-002&lt;/td&gt;&lt;td&gt;SALOMEはjobごとにfresh。HDFは入力再利用せず診断snapshotのみ。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;RUN-003&lt;/td&gt;&lt;td&gt;Model Recipeは限定Contextでgeometry/mesh/group/validationのみ。process、manifest、ccx、任意出力、status禁止。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;MSH-001&lt;/td&gt;&lt;td&gt;HEX既定generatorはHEXABLOCK。SMESH Map/Sweepはrecipe内補助。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;MSH-002&lt;/td&gt;&lt;td&gt;solver elementはC3D20RとC3D10、既定C3D20R、順序も同順。HEXA27はSALOME-only mesh_preview。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;MSH-003&lt;/td&gt;&lt;td&gt;C3D20RはHE8→HEXA20、C3D10はTET4→TETRA10をmesh全体へ適用。prepare_and_runのHEXA27だけを拒否。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;MSH-004&lt;/td&gt;&lt;td&gt;MED connectivityを変換し、C3D20R S1-S6、C3D10 S1-S4を対応。HEXA27をC3D27 exportしない。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;MSH-005&lt;/td&gt;&lt;td&gt;単一選択要素、全solid mesh済、非正体積なし、scaled Jacobian正かつrecipe最小値以上、全二次節点detJ正、非空group、全material volumeを検査。&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/details&gt;
+    &lt;details&gt;&lt;summary&gt;Analysis・Log・Error・Security（ANA / LOG / ERR / SEC）&lt;/summary&gt;&lt;div&gt;&lt;table class=&quot;req-table&quot;&gt;&lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;ANA-001&lt;/td&gt;&lt;td&gt;mesh recipe、analysis recipe、solver element、SALOME mesh typeを分離。AnalysisはUUID/semantic groupのみ参照。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;ANA-002&lt;/td&gt;&lt;td&gt;job.inpがmesh.inc、physics.inc、output.incをinclude。全volumeのmaterialを一意化。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;ANA-003&lt;/td&gt;&lt;td&gt;型付きBuilderを既定にし、escape hatchは登録済みtrusted .incだけ。manifest raw keyword禁止。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;ANA-004&lt;/td&gt;&lt;td&gt;線形、幾何・接触・材料非線形と組合せを表現。最初のrecipeは必要実モデルを実装。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;ANA-005&lt;/td&gt;&lt;td&gt;exit 0、fatalなし、STA完了、収束、必要FRD/DAT非空を全確認。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;LOG-001&lt;/td&gt;&lt;td&gt;成功・失敗・取消でSALOME/ccx stdout/stderrを同時drainし、無加工・無切捨て保存。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;LOG-002&lt;/td&gt;&lt;td&gt;disk preflightを必須にし、error時はworkdir、部分artifact、command、安全な環境、log hash/size/time/completeを保持。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;ERR-001&lt;/td&gt;&lt;td&gt;errorはcode、stage、message、nullable tag、timestamp、retryable、process、details_filesを持つ。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;SEC-001&lt;/td&gt;&lt;td&gt;network/admin不要、登録recipeのみ、root外path拒否、version検査、current-user ACL、secret非継承。&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/details&gt;
+    &lt;details&gt;&lt;summary&gt;Test・Evolution・Scope（TST / EVO / SCP）&lt;/summary&gt;&lt;div&gt;&lt;table class=&quot;req-table&quot;&gt;&lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;TST-001&lt;/td&gt;&lt;td&gt;registry、atomic bundle、schema/hash、matching、topology、atomic state、log/error、deck、connectivity、projection/Jacobianをunit test。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;TST-002&lt;/td&gt;&lt;td&gt;C3D20R/C3D10、HEXA27 preview成功/ccx拒否、contact、寸法追従、split/ambiguity/mesh/material/runtime異常をintegration test。&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;EVO-001&lt;/td&gt;&lt;td&gt;B後にTemplate Registry。2・3モデル目から共通宣言を抽出。汎用SALOME DSLは禁止。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;SCP-001&lt;/td&gt;&lt;td&gt;Mac/Linux、remote、HTTP、並列、任意CAD自動HEX、shell/beam、edge/vertex、physics GUI、結果可視化はB対象外。&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/details&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section&quot; aria-labelledby=&quot;references-title&quot;&gt;
+    &lt;h2 id=&quot;references-title&quot;&gt;一次資料&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/BRepFace.htm&quot;&gt;Fusion BRepFace&lt;/a&gt; · &lt;a href=&quot;https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/SelectionSet.htm&quot;&gt;SelectionSet&lt;/a&gt; · &lt;a href=&quot;https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/Attributes_UM.htm&quot;&gt;Attributes&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/STEPExportOptions_wantTempIds.htm&quot;&gt;STEPExportOptions.wantTempIds&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;https://docs.salome-platform.org/latest/gui/HEXABLOCK/python.html&quot;&gt;SALOME HEXABLOCK Python API&lt;/a&gt; · &lt;a href=&quot;https://docs.salome-platform.org/latest/gui/SMESH/convert_to_from_quadratic_mesh.html&quot;&gt;Quadratic conversion&lt;/a&gt; · &lt;a href=&quot;https://docs.salome-platform.org/latest/gui/SMESH/tui_modifying_meshes.html&quot;&gt;theForce3d TUI&lt;/a&gt; · &lt;a href=&quot;https://docs.salome-platform.org/latest/gui/SMESH/connectivity.html&quot;&gt;Connectivity&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;https://www.dhondt.de/ccx_2.23.pdf#page=491&quot;&gt;CalculiX 2.23 *ELEMENT&lt;/a&gt; · &lt;a href=&quot;https://www.dhondt.de/ov_calcu.htm&quot;&gt;Element capability一覧&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+
+  &lt;footer class=&quot;footer&quot;&gt;FSCB-DESIGN-001 · v0.1.0 · 2026-07-13 · このHTMLは人間向け説明版。仕様内容の正本は同名MD版です。&lt;/footer&gt;
+&lt;/main&gt;
+
+&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+
+  const getTrigger = (target) =&gt;
+    target?.nodeType === Node.ELEMENT_NODE
+      ? target.closest(&quot;[data-tooltip]&quot;)
+      : null;
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handleLeave = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    document.removeEventListener(&quot;pointerover&quot;, handlePointerOpen);
+    document.removeEventListener(&quot;pointerout&quot;, handleLeave);
+    document.removeEventListener(&quot;focusin&quot;, handleFocusIn);
+    document.removeEventListener(&quot;focusout&quot;, handleLeave);
+    document.removeEventListener(&quot;keydown&quot;, handleKeyDown);
+    document.removeEventListener(&quot;contextmenu&quot;, handleContextMenu);
+    tooltip = null;
+  };
+
+  document.addEventListener(&quot;pointerover&quot;, handlePointerOpen);
+  document.addEventListener(&quot;pointerout&quot;, handleLeave);
+  document.addEventListener(&quot;focusin&quot;, handleFocusIn);
+  document.addEventListener(&quot;focusout&quot;, handleLeave);
+  document.addEventListener(&quot;keydown&quot;, handleKeyDown);
+  document.addEventListener(&quot;contextmenu&quot;, handleContextMenu);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</body>
+</html>
