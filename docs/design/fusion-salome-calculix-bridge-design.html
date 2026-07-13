@@ -862,7 +862,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;h1&gt;FusionからCalculiXへ&lt;br&gt;安全なワンクリック再解析&lt;/h1&gt;
     &lt;p class=&quot;lead&quot;&gt;Fusionで意味を付けた面を、CAD更新後もSALOMEで再同定し、HEXABLOCKで再メッシュしてCalculiXへ渡す。人の再選択作業を減らしながら、曖昧な対応は必ず止めるWindows専用ブリッジです。&lt;/p&gt;
     &lt;div class=&quot;meta&quot; aria-label=&quot;対象環境&quot;&gt;
-      &lt;span class=&quot;pill&quot;&gt;Windows 11 x64&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;SALOME 9.16.x&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;CalculiX 2.23&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;同一PC&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;実行核B → 宣言層C&lt;/span&gt;
+      &lt;span class=&quot;pill&quot;&gt;Windows 11 x64&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;Fusion 現行Windows版（Fusion 360 API）&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;SALOME 9.16.x&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;CalculiX 2.23&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;同一PC&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;実行核B → 宣言層C&lt;/span&gt;
     &lt;/div&gt;
   &lt;/header&gt;
 
@@ -917,10 +917,13 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;div class=&quot;lanes&quot;&gt;
       &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;Fusion Add-in&lt;/strong&gt;&lt;span&gt;face tag UI、Design-level registry、STEP前preflight、bundle出力、job開始、status表示。SALOME APIは直接呼ばない。&lt;/span&gt;&lt;/div&gt;
       &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;Bundle Writer&lt;/strong&gt;&lt;span&gt;&lt;code&gt;.staging&lt;/code&gt;、SHA-256、schema検査、原子的publish、最後のREADY作成。不完全bundleを見せない。&lt;/span&gt;&lt;/div&gt;
-      &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;Bridge Runner&lt;/strong&gt;&lt;span&gt;global lock、path/version検査、fresh SALOME、child process、cancel、status。geometry固有処理は持たない。&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;Bridge Runner&lt;/strong&gt;&lt;span&gt;job lifecycle、global lock、path/version検査、child process、cancel、status。geometry固有処理は持たない。&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;SALOME Adapter&lt;/strong&gt;&lt;span&gt;fresh SALOME起動、STEP import、unit検査、solid/face照合、Model Recipe呼出し。過去のSALOME IDを信頼しない。&lt;/span&gt;&lt;/div&gt;
       &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;Model Recipe&lt;/strong&gt;&lt;span&gt;geometry準備、HEXABLOCK/TET4 base、semantic group、mesh品質検査。process、ccx、statusは触らない。&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;Mesh Exporter&lt;/strong&gt;&lt;span&gt;MED接続順、element type、set/surfaceをCalculiXの&lt;code&gt;mesh.inc&lt;/code&gt;へ変換。physics keywordは生成しない。&lt;/span&gt;&lt;/div&gt;
       &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;Analysis Recipe&lt;/strong&gt;&lt;span&gt;材料、拘束、荷重、接触、step、output。occurrence UUIDとsemantic groupだけを参照する。&lt;/span&gt;&lt;/div&gt;
-      &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;Exporter / Runner&lt;/strong&gt;&lt;span&gt;MED接続順をCalculiXへ変換しdeckを生成。ccxはexit codeだけでなく収束・STA・結果fileまで検査する。&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;Deck Builder&lt;/strong&gt;&lt;span&gt;&lt;code&gt;physics.inc&lt;/code&gt;、&lt;code&gt;output.inc&lt;/code&gt;、&lt;code&gt;job.inp&lt;/code&gt;を生成。manifest由来raw keywordは挿入しない。&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;lane&quot;&gt;&lt;strong&gt;CalculiX Runner&lt;/strong&gt;&lt;span&gt;ccxを起動し、exit codeだけでなくfatal、STA、収束、結果fileを検査し、raw logを保存する。&lt;/span&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/section&gt;
 

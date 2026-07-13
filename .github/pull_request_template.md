@@ -22,10 +22,10 @@ result:
 
 ## 設計文書の同期
 
-<!-- 該当する項目にチェックしてください。 -->
+<!-- 同期判定を記入し、確認項目にチェックしてください。 -->
 
-- [ ] 規範要件は変更していません。
-- [ ] 規範要件を変更したため、正本 Markdown と説明用 HTML を同じ change set で更新し、要件 ID、version、target version、error code、element type、state、file inventory の意味が一致することを確認しました。
+- 同期判定: <!-- 規範要件の変更あり / 変更なし -->
+- [ ] 規範要件を変更した場合は正本 Markdown と説明用 HTML を同じ change set で更新し、要件 ID、version、target version、error code、element type、state、file inventory の意味を一致させました。変更していない場合は、正本に影響しないことを確認しました。
 
 ## ログ・生成物・秘密情報の確認
 
