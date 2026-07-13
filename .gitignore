@@ -1,0 +1,67 @@
+# Local agent scratch
+.superpowers/
+
+# Python caches, test output, and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+coverage.xml
+htmlcov/
+.venv/
+venv/
+env/
+
+# IDE and editor state
+.idea/
+.vscode/
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*~
+*.swp
+
+# Windows and macOS metadata
+.DS_Store
+.AppleDouble
+._*
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Local settings, credentials, and secrets
+.env
+.env.*
+!.env.example
+/secrets/
+/config/local/
+/credentials.local.json
+/paths.local.json
+/settings.local.json
+
+# Generated Fusion exports and immutable bundle copies
+/fusion-export/
+/bundles/
+/bundle-staging/
+/.staging/
+
+# Generated SALOME and CalculiX work trees, artifacts, and raw logs
+/generated/
+/artifacts/
+/salome-work/
+/calculix-work/
+/solver-output/
+/logs/
+
+# Temporary build products and downloaded/generated archives
+/build/
+/dist/
+/archives/
+/tmp/
+/temp/
